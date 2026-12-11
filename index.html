@@ -19,6 +19,7 @@
     --md-surface:#FEF7FF; --md-surface-container:#F3EDF7; --md-surface-container-high:#ECE6F0;
     --md-on-surface:#1D1B20; --md-on-surface-variant:#49454F;
     --md-outline:#79747E; --md-outline-variant:#CAC4D0;
+    --md-inverse-surface:#322F35; --md-inverse-on-surface:#F5EFF7;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -29,6 +30,7 @@
       --md-surface:#141218; --md-surface-container:#211F26; --md-surface-container-high:#2B2930;
       --md-on-surface:#E6E0E9; --md-on-surface-variant:#CAC4D0;
       --md-outline:#938F99; --md-outline-variant:#49454F;
+      --md-inverse-surface:#E6E0E9; --md-inverse-on-surface:#322F35;
     }
   }
   *{box-sizing:border-box}
@@ -47,7 +49,6 @@
   .body-l{font-size:16px;line-height:24px;letter-spacing:.5px}
   .body-m{font-size:14px;line-height:20px;letter-spacing:.25px}
   .label-l{font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px}
-  .label-s{font-size:11px;line-height:16px;font-weight:500;letter-spacing:.5px;text-transform:uppercase}
   .onvar{color:var(--md-on-surface-variant)}
   header.topbar{position:sticky;top:0;z-index:10;background:var(--md-surface);border-bottom:1px solid var(--md-outline-variant)}
   .topbar-in{display:flex;align-items:center;gap:12px;min-height:64px;padding-top:8px;padding-bottom:8px}
@@ -55,12 +56,13 @@
   .topbar nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
   .topbar nav a{color:var(--md-on-surface-variant);text-decoration:none;padding:8px 12px;border-radius:9999px}
   .topbar nav a:hover{background:var(--md-surface-container-high);color:var(--md-on-surface)}
+  .topbar nav a.btn{color:var(--md-on-primary);padding:0 20px}
+  .topbar nav a.btn:hover{background:var(--md-primary)}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 24px;border-radius:9999px;
-    font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;text-decoration:none;white-space:nowrap;border:0;cursor:pointer}
+    font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;font-family:inherit}
   .btn.filled{background:var(--md-primary);color:var(--md-on-primary)}
   .btn.filled:hover{box-shadow:0 1px 2px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.12)}
   .btn.tonal{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
-  .btn.outlined{background:transparent;color:var(--md-primary);border:1px solid var(--md-outline)}
   .btn.on-tonal-outlined{background:transparent;color:var(--md-on-primary-container);border:1px solid var(--md-on-primary-container)}
   .btn-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
   .chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 12px;border:1px solid var(--md-outline-variant);
@@ -79,13 +81,23 @@
   .hero-shot{margin:0}
   .hero-shot img{width:100%;height:auto;display:block;border-radius:20px;border:1px solid var(--md-outline-variant);
     box-shadow:0 1px 2px rgba(0,0,0,.14),0 8px 24px rgba(0,0,0,.10)}
-  .ramp{margin-top:16px;background:var(--md-tertiary-container);color:var(--md-on-tertiary-container);
-    border-radius:16px;padding:16px 20px;overflow:hidden}
-  .ramp .label-s{opacity:.75}
-  .ramp pre{margin:8px 0 0;font-size:15px;line-height:1.5;letter-spacing:2px;white-space:nowrap}
   section{padding:88px 0 0}
   .section-head{max-width:44rem;margin-bottom:36px}
   .section-head .body-l{margin:12px 0 0}
+  /* Live demo */
+  .demo-bar{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  .segmented{display:inline-flex;border:1px solid var(--md-outline);border-radius:9999px;overflow:hidden}
+  .segmented button{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border:0;cursor:pointer;
+    background:transparent;color:var(--md-on-surface-variant);font-family:inherit;font-size:14px;font-weight:500;letter-spacing:.1px}
+  .segmented button + button{border-left:1px solid var(--md-outline)}
+  .segmented button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+  .segmented button[aria-pressed="true"]{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
+  .segmented button[aria-pressed="true"] svg{visibility:visible}
+  .demo-stage{background:var(--md-inverse-surface);border-radius:20px;padding:28px;overflow-x:auto}
+  .demo-stage pre{margin:0;color:var(--md-inverse-on-surface);font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;
+    font-size:clamp(7px,1.5vw,12.5px);line-height:1.3;letter-spacing:1.5px;text-align:center;white-space:pre}
+  .demo-note{margin-top:12px}
+  /* Cards */
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   @media (max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:640px){.cards{grid-template-columns:1fr}}
@@ -100,10 +112,6 @@
   .shot{margin:0}
   .shot img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--md-outline-variant)}
   .shot figcaption{margin-top:10px}
-  .setstrip{margin-top:16px;background:var(--md-surface-container);border:1px solid var(--md-outline-variant);border-radius:16px;padding:20px 24px}
-  .setstrip .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-  .setstrip .set{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:15px;
-    background:var(--md-surface);border:1px solid var(--md-outline-variant);border-radius:8px;padding:6px 12px}
   .promo{background:var(--md-primary-container);color:var(--md-on-primary-container);border-radius:28px;padding:44px 40px}
   @media (max-width:640px){.promo{padding:32px 24px}}
   .promo .body-l{max-width:38rem;margin:12px 0 0}
@@ -124,8 +132,8 @@
     <img src="assets/favicon-32.png" alt="" width="36" height="36">
     <span class="title-m">Pix2Char</span>
     <nav>
+      <a class="label-l" href="#demo">Live demo</a>
       <a class="label-l" href="#features">Features</a>
-      <a class="label-l" href="#screenshots">Screenshots</a>
       <a class="label-l" href="#privacy">Privacy</a>
       <a class="btn filled" href="https://chromewebstore.google.com/detail/nkijekgfaaamhlnhibmkhckjdmpeahpi">Add to Chrome</a>
     </nav>
@@ -144,7 +152,7 @@
         <p class="tag body-l onvar">Pix2Char converts any image — webcam and video included — into text art, entirely in your browser. No uploads, no accounts.</p>
         <div class="btn-row">
           <a class="btn filled" href="https://chromewebstore.google.com/detail/nkijekgfaaamhlnhibmkhckjdmpeahpi">Add to Chrome</a>
-          <a class="btn tonal" href="#screenshots">See it in action</a>
+          <a class="btn tonal" href="#demo">Try the demo</a>
         </div>
         <div class="chips">
           <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>100% local</span>
@@ -152,19 +160,31 @@
           <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>14 languages</span>
         </div>
       </div>
-      <div>
-        <figure class="hero-shot">
-          <img src="assets/01-editor.png" alt="Pix2Char editor showing the example portrait converted to ASCII art" width="1280" height="800">
-        </figure>
-        <div class="ramp" aria-hidden="true">
-          <div class="label-s">From pixels to characters</div>
-          <pre class="mono"> .:-=+*#%@
-░▒▓█ ●○◆■
-⠁⠂⠄⡀⢀⣀⣤⣴⣶⣶⣶⣶</pre>
-        </div>
-      </div>
+      <figure class="hero-shot">
+        <img src="assets/01-editor.png" alt="Pix2Char editor showing the example portrait converted to ASCII art" width="1280" height="800">
+      </figure>
     </div>
   </div>
+
+  <section id="demo">
+    <div class="section-head">
+      <h2 class="headline-m">Try it right here</h2>
+      <p class="body-l onvar">Our own logo, converted to text — live, in this page. Switch the character set and copy the result. Imagine this with your photos, webcam and video in the extension.</p>
+    </div>
+    <div class="demo-bar">
+      <div class="segmented" role="group" aria-label="Character set">
+        <button type="button" data-set="standard" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Standard</button>
+        <button type="button" data-set="blocks" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Blocks</button>
+        <button type="button" data-set="braille" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Braille</button>
+      </div>
+      <button type="button" class="btn tonal" id="copyBtn">Copy ASCII</button>
+      <span class="label-l onvar" id="copyFeedback" role="status"></span>
+    </div>
+    <div class="demo-stage">
+      <pre id="asciiOut" aria-label="Pix2Char logo rendered as ASCII art">Loading…</pre>
+    </div>
+    <p class="body-m onvar demo-note">Converted from the PNG icon with the same idea Pix2Char uses: brightness mapped to character density. In the extension you also get dithering, invert, colours and 17 presets.</p>
+  </section>
 
   <section id="features">
     <div class="section-head">
@@ -213,17 +233,6 @@
           <h3 class="title-m">Private by design</h3>
           <p class="body-m onvar">Your images never leave your device. No accounts, no servers, no analytics.</p>
         </div>
-      </div>
-    </div>
-
-    <div class="setstrip">
-      <p class="label-s onvar" style="margin:0">Character sets included</p>
-      <div class="row">
-        <span class="set">standard&nbsp;&nbsp;.:-=+*#%@</span>
-        <span class="set">blocks&nbsp;&nbsp;░▒▓█</span>
-        <span class="set">braille&nbsp;&nbsp;⣀⣄⣤⣦⣶⣾⣿</span>
-        <span class="set">katakana&nbsp;&nbsp;・･ｰアィウェ</span>
-        <span class="set">shapes&nbsp;&nbsp;●○◆■▲▼</span>
       </div>
     </div>
   </section>
@@ -276,6 +285,39 @@
     <p class="body-m onvar">Pix2Char by AllTab · This page loads no trackers and no third-party resources.</p>
   </div>
 </footer>
+
+<script src="assets/ascii-data.js"></script>
+<script>
+(function () {
+  var out = document.getElementById('asciiOut');
+  var feedback = document.getElementById('copyFeedback');
+  var current = 'standard';
+  function render(key) {
+    current = key;
+    if (window.ASCII_DEMO && window.ASCII_DEMO[key]) out.textContent = window.ASCII_DEMO[key];
+  }
+  document.querySelectorAll('.segmented button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.segmented button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      render(btn.getAttribute('data-set'));
+    });
+  });
+  render('standard');
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var text = window.ASCII_DEMO ? window.ASCII_DEMO[current] : '';
+    function done() {
+      feedback.textContent = 'Copied to clipboard';
+      setTimeout(function () { feedback.textContent = ''; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { feedback.textContent = 'Copy failed — select the text manually'; });
+    } else {
+      feedback.textContent = 'Copy not available in this browser';
+    }
+  });
+})();
+</script>
 
 </body>
 </html>
