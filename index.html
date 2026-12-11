@@ -111,18 +111,34 @@
   @media (max-width:800px){.shots{grid-template-columns:1fr}}
   .shot{margin:0}
   .shot img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--md-outline-variant)}
-  .shot figcaption{margin-top:10px}
-  .promo{background:var(--md-primary-container);color:var(--md-on-primary-container);border-radius:28px;padding:44px 40px}
+  .shot figcaption{margin-top:10px;text-align:center}
+  .promo{background:var(--md-primary-container);color:var(--md-on-primary-container);border-radius:28px;padding:44px 40px;text-align:center}
   @media (max-width:640px){.promo{padding:32px 24px}}
-  .promo .body-l{max-width:38rem;margin:12px 0 0}
-  .promo .btn-row{margin-top:24px}
+  .promo .body-l{max-width:38rem;margin:12px auto 0}
+  .promo .btn-row{margin-top:24px;justify-content:center}
   .promo .filled{background:var(--md-primary);color:var(--md-on-primary)}
   footer{margin-top:96px;background:var(--md-surface-container);border-top:1px solid var(--md-outline-variant)}
   .foot-in{padding:32px 0 40px}
   .foot-links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
   .foot-links a{color:var(--md-on-surface-variant);text-decoration:none;padding:8px 12px;border-radius:9999px}
   .foot-links a:hover{background:var(--md-surface-container-high)}
-  @media (max-width:640px){ section{padding-top:56px} footer{margin-top:64px} }
+  .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:9999px;color:var(--md-on-surface-variant);flex:0 0 auto}
+  .icon-btn:hover{background:var(--md-surface-container-high);color:var(--md-on-surface)}
+  .icon-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
+  @media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
+  .foot-brand{display:flex;align-items:center;gap:12px}
+  .foot-brand img{width:36px;height:36px;border-radius:10px}
+  .foot-col h3{margin:0 0 10px}
+  .foot-col a{display:block;padding:4px 0;color:var(--md-on-surface-variant);text-decoration:none}
+  .foot-col a:hover{color:var(--md-primary);text-decoration:underline}
+  .foot-bottom{border-top:1px solid var(--md-outline-variant);margin-top:28px;padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @media (max-width:640px){
+    section{padding-top:56px} footer{margin-top:64px}
+    .topbar nav a.label-l{display:none}
+    .demo-stage{padding:18px}
+  }
 </style>
 </head>
 <body>
@@ -135,6 +151,7 @@
       <a class="label-l" href="#demo">Live demo</a>
       <a class="label-l" href="#features">Features</a>
       <a class="label-l" href="#privacy">Privacy</a>
+      <a class="icon-btn" href="https://github.com/alltabteam/pix2char" aria-label="Source repository" title="Source repository"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></a>
       <a class="btn filled" href="https://chromewebstore.google.com/detail/nkijekgfaaamhlnhibmkhckjdmpeahpi">Add to Chrome</a>
     </nav>
   </div>
@@ -276,13 +293,37 @@
 
 <footer id="support">
   <div class="wrap foot-in">
-    <div class="foot-links">
-      <a class="label-l" href="https://alltabteam.github.io/extensions-privacy/#pix2char">Privacy policy</a>
-      <a class="label-l" href="https://github.com/alltabteam/pix2char/issues">Support</a>
-      <a class="label-l" href="https://github.com/alltabteam/pix2char">Source repository</a>
-      <a class="label-l" href="https://alltab.pages.dev/">AllTab</a>
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="assets/favicon-32.png" alt="" width="36" height="36">
+          <span class="title-m">Pix2Char</span>
+        </div>
+        <p class="body-m onvar" style="margin:12px 0 0;max-width:20rem">Turn any image into ASCII art — instantly and locally in your browser.</p>
+      </div>
+      <div class="foot-col">
+        <h3 class="title-m">Explore</h3>
+        <a class="body-m" href="#demo">Live demo</a>
+        <a class="body-m" href="#features">Features</a>
+        <a class="body-m" href="#screenshots">Screenshots</a>
+      </div>
+      <div class="foot-col">
+        <h3 class="title-m">AllTab</h3>
+        <a class="body-m" href="https://alltab.pages.dev/">AllTab website</a>
+        <a class="body-m" href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog">AllTab on the Chrome Web Store</a>
+        <a class="body-m" href="https://alltabteam.github.io/extensions-privacy/">All extensions</a>
+      </div>
+      <div class="foot-col">
+        <h3 class="title-m">Support</h3>
+        <a class="body-m" href="https://github.com/alltabteam/pix2char/issues">Report an issue</a>
+        <a class="body-m" href="https://github.com/alltabteam/pix2char">Source repository</a>
+        <a class="body-m" href="https://alltabteam.github.io/extensions-privacy/#pix2char">Privacy policy</a>
+      </div>
     </div>
-    <p class="body-m onvar">Pix2Char by AllTab · This page loads no trackers and no third-party resources.</p>
+    <div class="foot-bottom">
+      <span class="body-m onvar">© 2026 AllTab</span>
+      <span class="body-m onvar">No trackers · No third-party resources</span>
+    </div>
   </div>
 </footer>
 
