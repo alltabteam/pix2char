@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pix2Char — Image to ASCII Art</title>
+<title>Pix2Char: Image to ASCII Art</title>
 <meta name="description" content="Drag &amp; drop images to convert them to ASCII art instantly. Live webcam and video too. 100% local, in your browser.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FEF7FF">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141218">
@@ -165,7 +165,7 @@
           <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"/></svg>Image to ASCII art</span>
         </div>
         <h1 class="display">Turn images into ASCII art.</h1>
-        <p class="tag body-l onvar">Pix2Char converts any image — webcam and video included — into text art, entirely in your browser. No uploads, no accounts.</p>
+        <p class="tag body-l onvar">Pix2Char converts any image, webcam and video included, into text art, entirely in your browser. No uploads, no accounts.</p>
         <div class="btn-row">
           <a class="btn filled" href="https://chromewebstore.google.com/detail/nkijekgfaaamhlnhibmkhckjdmpeahpi">Add to Chrome</a>
           <a class="btn tonal" href="#demo">Try the demo</a>
@@ -185,7 +185,7 @@
   <section id="demo">
     <div class="section-head">
       <h2 class="headline-m">Try it right here</h2>
-      <p class="body-l onvar">Our own logo, converted to text — live, in this page. Switch the character set and copy the result. Imagine this with your photos, webcam and video in the extension.</p>
+      <p class="body-l onvar">Our own logo, converted to text, live, in this page. Switch the character set and copy the result. Imagine this with your photos, webcam and video in the extension.</p>
     </div>
     <div class="demo-bar">
       <div class="segmented" role="group" aria-label="Character set">
@@ -212,7 +212,7 @@
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div>
         <div>
           <h3 class="title-m">Any image, live too</h3>
-          <p class="body-m onvar">Drag &amp; drop, paste or open an image — or convert webcam and video frames to ASCII in real time.</p>
+          <p class="body-m onvar">Drag &amp; drop, paste or open an image, or convert webcam and video frames to ASCII in real time.</p>
         </div>
       </div>
       <div class="card">
@@ -233,7 +233,7 @@
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div>
         <div>
           <h3 class="title-m">Export anywhere</h3>
-          <p class="body-m onvar">Save as .txt, .html, .png and .svg — or copy the result and the embed code.</p>
+          <p class="body-m onvar">Save as .txt, .html, .png and .svg, or copy the result and the embed code.</p>
         </div>
       </div>
       <div class="card">
@@ -261,11 +261,11 @@
     <div class="shots">
       <figure class="shot">
         <img src="assets/01-editor.png" alt="Pix2Char editor showing the example portrait converted to ASCII art" width="1280" height="800" loading="lazy">
-        <figcaption class="label-l onvar">Editor — example portrait with the controls bar</figcaption>
+        <figcaption class="label-l onvar">Editor, example portrait with the controls bar</figcaption>
       </figure>
       <figure class="shot">
         <img src="assets/02-popup.png" alt="Pix2Char popup to drop an image" width="1280" height="800" loading="lazy">
-        <figcaption class="label-l onvar">Popup — drop an image and go</figcaption>
+        <figcaption class="label-l onvar">Popup, drop an image and go</figcaption>
       </figure>
     </div>
   </section>
@@ -299,7 +299,7 @@
           <img src="assets/favicon-32.png" alt="" width="36" height="36">
           <span class="title-m">Pix2Char</span>
         </div>
-        <p class="body-m onvar" style="margin:12px 0 0;max-width:20rem">Turn any image into ASCII art — instantly and locally in your browser.</p>
+        <p class="body-m onvar" style="margin:12px 0 0;max-width:20rem">Turn any image into ASCII art, instantly and locally in your browser.</p>
       </div>
       <div class="foot-col">
         <h3 class="title-m">Explore</h3>
@@ -352,7 +352,7 @@
       setTimeout(function () { feedback.textContent = ''; }, 1800);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, function () { feedback.textContent = 'Copy failed — select the text manually'; });
+      navigator.clipboard.writeText(text).then(done, function () { feedback.textContent = 'Copy failed, select the text manually'; });
     } else {
       feedback.textContent = 'Copy not available in this browser';
     }
