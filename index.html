@@ -4,158 +4,215 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pix2Char — Image to ASCII Art</title>
-<meta name="description" content="Drag &amp; drop images to convert them to ASCII art instantly. Live webcam and video too. 100% local, in your browser.">
+<meta name="description" content="Drag & drop images to convert them to ASCII art instantly. Live webcam and video too. 100% local, in your browser.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FEF7FF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141218">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <style>
-  :root{
-    --accent:#7c3aed; --accent2:#db2777;
-    --ink:#14101f; --muted:#5c5570; --bg:#faf9fc; --card:#ffffff; --line:#e7e3f2;
-    --radius:16px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --ink:#f2eefc; --muted:#b3aacb; --bg:#120e1d; --card:#1c162e; --line:#322a4d; }
-  }
+  :root{--md-primary:#6750A4;--md-on-primary:#FFFFFF;--md-primary-container:#EADDFF;--md-on-primary-container:#4F378B;--md-secondary-container:#E8DEF8;--md-on-secondary-container:#1D192B;--md-tertiary-container:#FFD8E4;--md-on-tertiary-container:#31111D;--md-surface:#FEF7FF;--md-surface-container:#F3EDF7;--md-surface-container-high:#ECE6F0;--md-on-surface:#1D1B20;--md-on-surface-variant:#49454F;--md-outline:#79747E;--md-outline-variant:#CAC4D0}
+  @media (prefers-color-scheme: dark){:root{--md-primary:#D0BCFF;--md-on-primary:#381E72;--md-primary-container:#4F378B;--md-on-primary-container:#EADDFF;--md-secondary-container:#4A4458;--md-on-secondary-container:#E8DEF8;--md-tertiary-container:#633B48;--md-on-tertiary-container:#FFD8E4;--md-surface:#141218;--md-surface-container:#211F26;--md-surface-container-high:#2B2930;--md-on-surface:#E6E0E9;--md-on-surface-variant:#CAC4D0;--md-outline:#938F99;--md-outline-variant:#49454F}}
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
-  body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-  .wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
-  header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav-inner{display:flex;align-items:center;gap:.75rem;padding:.7rem 1.25rem;max-width:68rem;margin:0 auto}
-  .nav-inner img{width:32px;height:32px;border-radius:8px}
-  .nav-inner .brand{font-weight:700}
-  .nav-inner nav{margin-left:auto;display:flex;gap:1.1rem;flex-wrap:wrap}
-  .nav-inner a{color:var(--muted);text-decoration:none;font-size:.95rem}
-  .nav-inner a:hover{color:var(--ink)}
-  .hero{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:4.5rem 0 3.5rem;text-align:center}
-  .hero img.logo{width:96px;height:96px;border-radius:22px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
-  .hero h1{font-size:clamp(2.2rem,6vw,3.4rem);margin:.9rem 0 .3rem;line-height:1.1}
-  .hero .tag{font-size:clamp(1.05rem,2.5vw,1.35rem);opacity:.92;max-width:38rem;margin:0 auto}
-  .badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem}
-  .badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:.25rem .8rem;border-radius:999px;font-size:.85rem;font-weight:600}
-  .cta-row{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.8rem}
-  .btn{display:inline-block;padding:.8rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none}
-  .btn.light{background:#fff;color:var(--accent)}
-  .btn.ghostlight{border:2px solid rgba(255,255,255,.75);color:#fff}
-  section{padding:3rem 0}
-  h2{font-size:1.7rem;margin:0 0 .4rem}
-  .lead{color:var(--muted);max-width:42rem}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.6rem}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem}
-  .card .ico{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;margin-bottom:.8rem}
-  .card .ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .card h3{margin:.2rem 0 .4rem;font-size:1.05rem}
-  .card p{margin:0;color:var(--muted);font-size:.95rem}
-  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem;margin-top:1.6rem}
-  figure{margin:0}
-  figure img{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 10px 28px rgba(20,10,50,.12)}
-  figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:center}
-  .promo{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-radius:24px;padding:2.4rem;text-align:center}
-  .promo h2{color:#fff}
-  .promo p{opacity:.92;max-width:36rem;margin:.6rem auto 0}
-  .promo .cta-row{margin-top:1.4rem}
-  .promo .btn.outline{border:2px solid rgba(255,255,255,.8);color:#fff}
-  footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.92rem}
-  footer a{color:var(--muted)}
-  .foot-links{display:flex;gap:1.2rem;flex-wrap:wrap;margin-bottom:.8rem}
-  code{background:color-mix(in srgb,var(--accent) 12%,transparent);padding:.08em .35em;border-radius:5px;font-size:.92em}
+  body{margin:0;background:var(--md-surface);color:var(--md-on-surface);
+    font-family:Roboto,"Segoe UI",system-ui,-apple-system,sans-serif;
+    font-size:16px;line-height:24px;font-weight:400;letter-spacing:.15px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  a{color:var(--md-primary)}
+  /* M3 type scale */
+  .display{font-size:clamp(40px,6vw,57px);line-height:1.12;font-weight:400;letter-spacing:-.25px;margin:0}
+  .headline-m{font-size:28px;line-height:36px;font-weight:400;margin:0}
+  .headline-s{font-size:24px;line-height:32px;font-weight:400;margin:0}
+  .title-l{font-size:22px;line-height:28px;font-weight:400;margin:0}
+  .title-m{font-size:16px;line-height:24px;font-weight:500;letter-spacing:.15px;margin:0}
+  .body-l{font-size:16px;line-height:24px;letter-spacing:.5px}
+  .body-m{font-size:14px;line-height:20px;letter-spacing:.25px}
+  .label-l{font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px}
+  .onvar{color:var(--md-on-surface-variant)}
+  /* App bar */
+  header.topbar{position:sticky;top:0;z-index:10;background:var(--md-surface);border-bottom:1px solid var(--md-outline-variant)}
+  .topbar-in{display:flex;align-items:center;gap:12px;height:64px}
+  .topbar-in img{width:36px;height:36px;border-radius:10px}
+  .topbar nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  .topbar nav a{color:var(--md-on-surface-variant);text-decoration:none;padding:8px 12px;border-radius:9999px}
+  .topbar nav a:hover{background:var(--md-surface-container-high);color:var(--md-on-surface)}
+  /* Buttons (M3) */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 24px;border-radius:9999px;
+    font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;text-decoration:none;white-space:nowrap}
+  .btn.filled{background:var(--md-primary);color:var(--md-on-primary)}
+  .btn.filled:hover{box-shadow:0 1px 2px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.12)}
+  .btn.tonal{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
+  .btn.outlined{background:transparent;color:var(--md-primary);border:1px solid var(--md-outline)}
+  .btn.on-tonal-outlined{background:transparent;color:var(--md-on-primary-container);border:1px solid var(--md-on-primary-container)}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  /* Chips */
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--md-outline-variant);
+    border-radius:8px;font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;color:var(--md-on-surface-variant)}
+  .chip svg{width:18px;height:18px;stroke:var(--md-primary);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  /* Hero: tonal container, left aligned */
+  .hero{margin-top:32px}
+  .hero-box{background:var(--md-surface-container);border-radius:28px;padding:48px 40px;
+    display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  @media (max-width:900px){.hero-box{grid-template-columns:1fr;padding:32px 24px}}
+  .hero-box .eyebrow{color:var(--md-primary)}
+  .hero-box .tag{margin:16px 0 0;max-width:34rem}
+  .hero-box .btn-row{margin-top:28px}
+  .hero-box .chips{margin-top:24px}
+  .hero-shot{margin:0}
+  .hero-shot img{width:100%;height:auto;display:block;border-radius:20px;border:1px solid var(--md-outline-variant);
+    box-shadow:0 1px 2px rgba(0,0,0,.14),0 8px 24px rgba(0,0,0,.10)}
+  /* Sections */
+  section{padding:80px 0 0}
+  .section-head{max-width:44rem;margin-bottom:36px}
+  .section-head .body-l{margin:12px 0 0}
+  /* Cards: outlined, medium shape */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.cards{grid-template-columns:1fr}}
+  .card{display:flex;gap:16px;background:var(--md-surface);border:1px solid var(--md-outline-variant);border-radius:16px;padding:20px}
+  .card .ico{flex:0 0 auto;width:40px;height:40px;border-radius:9999px;background:var(--md-secondary-container);
+    display:flex;align-items:center;justify-content:center}
+  .card .ico svg{width:22px;height:22px;stroke:var(--md-on-secondary-container);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{margin:2px 0 6px}
+  .card p{margin:0}
+  /* Screenshots */
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+  .shot{margin:0}
+  .shot img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--md-outline-variant)}
+  .shot figcaption{margin-top:10px;text-align:left}
+  /* AllTab promo */
+  .promo{background:var(--md-primary-container);color:var(--md-on-primary-container);border-radius:28px;padding:44px 40px}
+  @media (max-width:640px){.promo{padding:32px 24px}}
+  .promo .body-l{max-width:38rem;margin:12px 0 0}
+  .promo .btn-row{margin-top:24px}
+  .promo .filled{background:var(--md-primary);color:var(--md-on-primary)}
+  /* Footer */
+  footer{margin-top:96px;background:var(--md-surface-container);border-top:1px solid var(--md-outline-variant)}
+  .foot-in{padding:32px 0 40px}
+  .foot-links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .foot-links a{color:var(--md-on-surface-variant);text-decoration:none;padding:8px 12px;border-radius:9999px}
+  .foot-links a:hover{background:var(--md-surface-container-high)}
+  @media (max-width:640px){ section{padding-top:56px} footer{margin-top:64px} }
 </style>
 </head>
 <body>
 
-<header class="nav">
-  <div class="nav-inner">
-    <img src="assets/icon128.png" alt="" width="32" height="32">
-    <span class="brand">Pix2Char</span>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <img src="assets/favicon-32.png" alt="" width="36" height="36">
+    <span class="title-m">Pix2Char</span>
     <nav>
-      <a href="#features">Features</a>
-      <a href="#screenshots">Screenshots</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#support">Support</a>
+      <a class="label-l" href="#features">Features</a>
+      <a class="label-l" href="#screenshots">Screenshots</a>
+      <a class="label-l" href="#privacy">Privacy</a>
+      <a class="label-l" href="#support">Support</a>
     </nav>
   </div>
 </header>
 
-<div class="hero">
-  <div class="wrap">
-    <img class="logo" src="assets/icon128.png" alt="Pix2Char icon" width="96" height="96">
-    <h1>Pix2Char</h1>
-    <p class="tag">Turn any image into ASCII art — instantly, beautifully, and without leaving your browser.</p>
-    <div class="badges">
-      <span class="badge">100% local</span><span class="badge">No account</span><span class="badge">No uploads</span><span class="badge">14 languages</span>
-    </div>
-    <div class="cta-row">
-      <a class="btn light" href="https://chromewebstore.google.com/detail/nkijekgfaaamhlnhibmkhckjdmpeahpi">Add to Chrome</a>
-      <a class="btn ghostlight" href="#screenshots">See it in action</a>
-    </div>
-  </div>
-</div>
-
 <main class="wrap">
 
+  <div class="hero">
+    <div class="hero-box">
+      <div>
+        <p class="eyebrow label-l">Image to ASCII art</p>
+        <h1 class="display">Pix2Char</h1>
+        <p class="tag body-l onvar">Turn any image into ASCII art — instantly and without leaving your browser. Webcam and video work live too.</p>
+        <div class="btn-row">
+          <a class="btn filled" href="https://chromewebstore.google.com/detail/nkijekgfaaamhlnhibmkhckjdmpeahpi">Add to Chrome</a>
+          <a class="btn tonal" href="#features">Explore features</a>
+        </div>
+        <div class="chips"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>100% local</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No account</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No uploads</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>14 languages</span></div>
+      </div>
+      <figure class="hero-shot">
+        <img src="assets/01-editor.png" alt="Pix2Char editor showing the example portrait converted to ASCII art" width="1280" height="800">
+      </figure>
+    </div>
+  </div>
+
   <section id="features">
-    <h2>Everything you need to make ASCII art</h2>
-    <p class="lead">Drop an image, tweak the controls, export. Webcam and video work live too — all processing happens on your device.</p>
-    <div class="grid">
+    <div class="section-head">
+      <h2 class="headline-m">Everything you need to make ASCII art</h2>
+      <p class="body-l onvar">Drop an image, tweak the controls, export. All processing happens on your device.</p>
+    </div>
+    <div class="cards">
       <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div>
-        <h3>Any image, live too</h3>
-        <p>Drag &amp; drop, paste or open an image — or convert your webcam and video frames to ASCII in real time.</p>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div>
+        <div>
+          <h3>Any image, live too</h3>
+          <p>Drag & drop, paste or open an image — or convert webcam and video frames to ASCII in real time.</p>
+        </div>
       </div>
       <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"/></svg></div>
-        <h3>17 character presets &amp; dithering</h3>
-        <p>Floyd–Steinberg and more dithering modes, with standard, block, braille, katakana, emoji and FIGlet character sets.</p>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"/></svg></div>
+        <div>
+          <h3>17 character presets & dithering</h3>
+          <p>Floyd–Steinberg and more dithering modes, with standard, block, braille, katakana, emoji and FIGlet character sets.</p>
+        </div>
       </div>
       <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/></svg></div>
-        <h3>Fine-tune every pixel</h3>
-        <p>Width, height, ratio, brightness, contrast, threshold, invert, text and background colour, spacing and font size.</p>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/></svg></div>
+        <div>
+          <h3>Fine-tune every pixel</h3>
+          <p>Width, height, ratio, brightness, contrast, threshold, invert, text and background colour, spacing and font size.</p>
+        </div>
       </div>
       <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div>
-        <h3>Export anywhere</h3>
-        <p>Save as <code>.txt</code>, <code>.html</code>, <code>.png</code> or <code>.svg</code> — or copy the result and the embed code.</p>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div>
+        <div>
+          <h3>Export anywhere</h3>
+          <p>Save as .txt, .html, .png and .svg — or copy the result and the embed code.</p>
+        </div>
       </div>
       <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></div>
-        <h3>14 languages &amp; themes</h3>
-        <p>Full interface in 14 languages (with RTL for Arabic), multiple themes and a full-screen dashboard.</p>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></div>
+        <div>
+          <h3>14 languages & themes</h3>
+          <p>Full interface in 14 languages (with RTL for Arabic), several themes and a full-screen dashboard.</p>
+        </div>
       </div>
       <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>Private by design</h3>
-        <p>Your images never leave your device. No accounts, no servers, no analytics — nothing to upload, ever.</p>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div>
+          <h3>Private by design</h3>
+          <p>Your images never leave your device. No accounts, no servers, no analytics.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="screenshots">
-    <h2>Screenshots</h2>
-    <p class="lead">The built-in editor with the example portrait, and the quick popup.</p>
+    <div class="section-head">
+      <h2 class="headline-m">Screenshots</h2>
+      <p class="body-l onvar">The built-in editor with the example portrait, and the quick popup.</p>
+    </div>
     <div class="shots">
-      <figure>
-        <img src="assets/01-editor.png" alt="Pix2Char editor showing the example portrait converted to ASCII art" width="1280" height="800">
+      <figure class="shot">
+        <img src="assets/01-editor.png" alt="Pix2Char editor showing the example portrait converted to ASCII art" width="1280" height="800" loading="lazy">
         <figcaption>Editor — example portrait with the controls bar</figcaption>
       </figure>
-      <figure>
-        <img src="assets/02-popup.png" alt="Pix2Char popup to drop an image" width="1280" height="800">
+      <figure class="shot">
+        <img src="assets/02-popup.png" alt="Pix2Char popup to drop an image" width="1280" height="800" loading="lazy">
         <figcaption>Popup — drop an image and go</figcaption>
       </figure>
     </div>
   </section>
 
   <section id="privacy">
-    <h2>Privacy</h2>
-    <p class="lead">Pix2Char does not collect or sell data. All processing happens in your browser; settings are stored locally, and images never leave your device. Read the full <a href="https://alltabteam.github.io/extensions-privacy/#pix2char">privacy policy</a>.</p>
+    <div class="section-head" style="margin-bottom:16px">
+      <h2 class="headline-m">Privacy</h2>
+    </div>
+    <p class="body-l onvar" style="max-width:44rem">Pix2Char does not collect or sell data. All processing happens in your browser; settings are stored locally, and images never leave your device. Read the full <a href="https://alltabteam.github.io/extensions-privacy/#pix2char">privacy policy</a>.</p>
   </section>
 
   <section>
     <div class="promo">
-      <h2>More from AllTab</h2>
-      <p><strong>AllTab</strong> is the all-in-one tab and session manager for Chrome: organize your tabs, save sessions and restore them whenever you need. Made by the same team.</p>
-      <div class="cta-row">
-        <a class="btn light" href="https://alltab.pages.dev/">Visit the AllTab website</a>
-        <a class="btn outline" href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog">AllTab on the Chrome Web Store</a>
+      <h2 class="headline-s">More from AllTab</h2>
+      <p class="body-l"><strong>AllTab</strong> is the all-in-one tab and session manager for Chrome: organize your tabs, save sessions and restore them whenever you need. Made by the same team.</p>
+      <div class="btn-row">
+        <a class="btn filled" href="https://alltab.pages.dev/">Visit the AllTab website</a>
+        <a class="btn on-tonal-outlined" href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog">AllTab on the Chrome Web Store</a>
       </div>
     </div>
   </section>
@@ -163,14 +220,14 @@
 </main>
 
 <footer id="support">
-  <div class="wrap">
+  <div class="wrap foot-in">
     <div class="foot-links">
-      <a href="https://alltabteam.github.io/extensions-privacy/#pix2char">Privacy policy</a>
-      <a href="https://github.com/alltabteam/pix2char/issues">Support</a>
-      <a href="https://github.com/alltabteam/pix2char">Source repository</a>
-      <a href="https://alltab.pages.dev/">AllTab</a>
+      <a class="label-l" href="https://alltabteam.github.io/extensions-privacy/#pix2char">Privacy policy</a>
+      <a class="label-l" href="https://github.com/alltabteam/pix2char/issues">Support</a>
+      <a class="label-l" href="https://github.com/alltabteam/pix2char">Source repository</a>
+      <a class="label-l" href="https://alltab.pages.dev/">AllTab</a>
     </div>
-    <p>Pix2Char by AllTab · This page loads no trackers and no third-party resources.</p>
+    <p class="body-m onvar">Pix2Char by AllTab · This page loads no trackers and no third-party resources.</p>
   </div>
 </footer>
 
